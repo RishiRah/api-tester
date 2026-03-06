@@ -1,0 +1,100 @@
+name: JSONPlaceholder API Suite
+base_url: https://jsonplaceholder.typicode.com
+variables:
+  user_id: 1
+on_failure: continue
+
+steps:
+  - name: List Posts
+    method: GET
+    url: /posts
+    expect:
+      status: 200
+      body:
+        "0.userId": "!number"
+        "0.id": "!number"
+        "0.title": "!string"
+        "0.body": "!string"
+
+  - name: Get Single Post
+    method: GET
+    url: /posts/1
+    expect:
+      status: 200
+      body:
+        userId: "!number"
+        id: "!number"
+        title: "!string"
+    capture:
+      post_user_id: userId
+
+  - name: Get User
+    method: GET
+    url: /users/{{post_user_id}}
+    expect:
+      status: 200
+      body:
+        id: "!number"
+        name: "!string"
+        email: "!string"
+        address: "!object"
+    capture:
+      user_name: name
+      user_email: email
+
+  - name: Create Post
+    method: POST
+    url: /posts
+    headers:
+      Content-Type: application/json
+    body:
+      title: "Test Post by {{user_name}}"
+      body: "Created during API test"
+      userId: "{{post_user_id}}"
+    expect:
+      status: 201
+      body:
+        id: "!number"
+        title: "!string"
+    capture:
+      new_post_id: id
+
+  - name: Update Post
+    method: PUT
+    url: /posts/1
+    headers:
+      Content-Type: application/json
+    body:
+      id: 1
+      title: "Updated Post"
+      body: "Updated body"
+      userId: 1
+    expect:
+      status: 200
+      body:
+        id: "!number"
+        title: "!string"
+
+  - name: Delete Post
+    method: DELETE
+    url: /posts/{{new_post_id}}
+    expect:
+      status: 200
+
+  - name: Get Comments for Post
+    method: GET
+    url: /posts/1/comments
+    expect:
+      status: 200
+      body:
+        "0.email": "!string"
+        "0.body": "!string"
+
+  - name: Nested Resource - User Todos
+    method: GET
+    url: /users/{{post_user_id}}/todos
+    expect:
+      status: 200
+      body:
+        "0.userId": "!number"
+        "0.completed": "!bool"

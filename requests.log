@@ -1,0 +1,83 @@
+{
+  "suite": "ZR RMS Suite",
+  "step": "Login",
+  "request": {
+    "method": "POST",
+    "url": "https://rms.zanskar.xyz/login",
+    "body": {
+      "email": "admin@zanskar.xyz",
+      "password": "zanskar_rms"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "message": "login successful",
+      "session_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkZXZpY2VJZCI6IkRVTU1ZIiwiZGV2aWNlT3JpZ2luIjoiTi9BIiwiZXhwIjoxNzcyNzc2NzIyLCJsb2dpbl9tb2RlIjoidXNlciIsInNlc3Npb25JZCI6IjcyNTIxMTU4LWNmOWMtNGIzNS04ZDY0LTI4OWQ2MzRjMDJiNyIsInN1YiI6ImFkbWluQHphbnNrYXIueHl6IiwidXNlcklkIjozfQ.BzVFlDg_-02aMUORoTAOTnl6DO6kwF6Pab-4U63szSM"
+    }
+  }
+}
+{
+  "suite": "ZR RMS Suite",
+  "step": "client_list",
+  "request": {
+    "method": "GET",
+    "url": "https://rms.zanskar.xyz/rms-dashboard/client_list",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "client_codes": [
+        "MC_optimus_prod29_OptimusNF16",
+        "MC_titan",
+        "ZS_optimus_prod34",
+        "ZS_optimus_prod35_OptimusNF7",
+        "ZS_dune",
+        "ZS_titan",
+        "ZS_optimus_prod35",
+        "MC_optimus_prod29_OptimusNF12",
+        "ZS_optimus_prod38_OptimusNF16",
+        "ZS_optimus_prod38_OptimusNF9",
+        "MC_titan_prod01_NiftyMMAlgo2",
+        "ZS_titan_prod31_NiftyMMAlgo2",
+        "ZS_optimus_prod33_OptimusSEN6",
+        "ZS_titan_prod18_SensexMMAlgo4",
+        "MC",
+        "ZS_titan_prod18_SensexMMAlgo5",
+        "MC_titan_prod01",
+        "ZS_optimus_prod35_OptimusNF8",
+        "MC_optimus_prod29_OptimusNF15",
+        "ZS_titan_prod18",
+        "ZS_optimus_prod34_OptimusNF2",
+        "ZS_optimus_prod34_OptimusNF4",
+        "MC_titan_prod01_BankNiftyMMAlgo2",
+        "ZS_titan_prod18_SensexMMAlgo3",
+        "ZS_optimus_prod38_OptimusNF13",
+        "ZS_optimus_prod33_OptimusSEN13",
+        "ZS_optimus_prod34_OptimusNF3",
+        "ZS_dune_prod04",
+        "MC_optimus_prod06_OptimusNF19",
+        "ZS_optimus_prod38",
+        "ZS_optimus_prod38_OptimusNF11",
+        "ZS",
+        "ZS_titan_prod31",
+        "MC_optimus_prod06_OptimusNF18",
+        "MC_optimus_prod06",
+        "MC_optimus",
+        "ZS_optimus",
+        "MC_optimus_prod29",
+        "ZS_optimus_prod34_OptimusNF1",
+        "ZS_optimus_prod33",
+        "ZS_optimus_prod35_OptimusNF5",
+        "ZS_optimus_prod35_OptimusNF6",
+        "MC_optimus_prod29_OptimusNF10",
+        "ZS_dune_prod04_StocksBard",
+        "Broker",
+        "Group",
+        "Server",
+        "Strategy"
+      ]
+    }
+  }
+}

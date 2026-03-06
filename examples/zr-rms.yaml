@@ -1,0 +1,24 @@
+name: "ZR RMS Suite"
+base_url: https://rms.zanskar.xyz
+
+steps:
+  - name: Login
+    method: POST
+    url: /login
+    body:
+      email: "admin@zanskar.xyz"
+      password: "zanskar_rms"
+    expect:
+      status: 200
+      body:
+        message: "login successful"
+    capture:
+      session_token: session_token
+
+  - name: client_list
+    method: GET
+    url: /rms-dashboard/client_list
+    headers:
+      Authorization: "Bearer {{session_token}}"
+    expect:
+      status: 200
